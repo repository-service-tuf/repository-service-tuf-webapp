@@ -1,0 +1,33 @@
+# Runs when you type `git commit`. If the code is misformatted or has an
+# obvious bug, it stops the commit here, before the code reaches GitHub.
+# CI runs the same four tools later, so this only catches them sooner.
+
+repos:
+- repo: https://github.com/pre-commit/pre-commit-hooks
+  rev: v6.0.0
+  hooks:
+  - id: check-added-large-files
+  - id: end-of-file-fixer
+    files: 'app/'
+  - id: trailing-whitespace
+    files: 'app/'
+- repo: https://github.com/pycqa/flake8
+  rev: '7.3.0'
+  hooks:
+  - id: flake8
+- repo: https://github.com/PyCQA/isort
+  rev: '8.0.1'
+  hooks:
+  - id: isort
+    args: [-l79, --profile, black, --check, --diff]
+- repo: https://github.com/psf/black
+  rev: '26.3.1'
+  hooks:
+  - id: black
+    args: [-l79, --check, --diff, .]
+- repo: https://github.com/PyCQA/bandit
+  rev: '1.9.4'
+  hooks:
+  - id: bandit
+    args: ["-r", "app"]
+    exclude: tests
