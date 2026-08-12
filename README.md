@@ -85,6 +85,25 @@ docker run --rm -v "$PWD:/w" -w /w python:3.13-slim \
   bash -c "pip install -q pipenv && pipenv lock"
 ```
 
+## Running the checks
+
+The Makefile carries the long commands. `make help` prints them all.
+
+```console
+make setup   # install the dependencies
+make tests   # run the tests
+make lint    # the linters CI runs, in the order it runs them
+```
+
+`make tests-docker` runs the suite on Linux, where nothing skips.
+
+To start the service, name a repository for it to read and run:
+
+```console
+export RSTUF_METADATA_URL=https://example.org/metadata/
+make run-dev
+```
+
 ## Running checks with pre-commit
 
 `pre-commit` runs the linters CI runs, before a commit is made rather than
